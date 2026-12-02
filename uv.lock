@@ -1219,8 +1219,8 @@ name = "httpcore2"
 version = "2.13.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "sys_platform != 'emscripten'" },
-    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+    { name = "h11" },
+    { name = "truststore" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/cb/f3/1db7aa2bc2524062192bb0e0323969492d1883152a232fe36eea65f4e35c/httpcore2-2.13.1.tar.gz", hash = "sha256:e0aa977abe17e69a3b820a24542a6fa88702676d83880b8d194dcd18408e5103", size = 68071, upload-time = "2026-09-23T07:47:22.372Z" }
 wheels = [
@@ -2502,7 +2502,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -3770,8 +3770,8 @@ name = "rrplugins"
 version = "2.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "matplotlib", marker = "sys_platform == 'win32'" },
-    { name = "numpy", marker = "sys_platform == 'win32'" },
+    { name = "matplotlib" },
+    { name = "numpy" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/aa/04/36319798cabfd0892da6cb96571c104c5f6d8088739e9fa84345c05ad1ec/rrplugins-2.10.0-cp312-cp312-win_amd64.whl", hash = "sha256:76bd30851af400bbc2f607a60a18d2b608eb4322c854e41392925172da397f76", size = 15215941, upload-time = "2026-08-05T06:05:18.828Z" },
@@ -3901,8 +3901,8 @@ name = "secretstorage"
 version = "3.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cryptography", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
-    { name = "jeepney", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "cryptography" },
+    { name = "jeepney" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz", hash = "sha256:f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be", size = 19884, upload-time = "2025-11-23T19:02:53.191Z" }
 wheels = [
@@ -4409,18 +4409,12 @@ version = "0.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "bigraph-schema" },
-    { name = "bigraph-viz" },
     { name = "biomodels" },
     { name = "engine-core" },
     { name = "h5py" },
-    { name = "jinja2" },
-    { name = "jsonschema", extra = ["format-nongpl"] },
-    { name = "matplotlib" },
     { name = "plotly" },
-    { name = "polars" },
     { name = "process-bigraph" },
     { name = "pyarrow" },
-    { name = "pypdf" },
     { name = "python-libsbml" },
     { name = "python-libsedml" },
     { name = "pyyaml" },
@@ -4429,15 +4423,30 @@ dependencies = [
     { name = "viva-emitters", extra = ["parquet-lite"] },
     { name = "viva-simbio" },
     { name = "viva-tellurium" },
-    { name = "vivarium-workbench", extra = ["chat"] },
 ]
 
 [package.optional-dependencies]
 amici = [
     { name = "viva-amici" },
 ]
+dashboard = [
+    { name = "bigraph-viz" },
+    { name = "jinja2" },
+    { name = "jsonschema", extra = ["format-nongpl"] },
+    { name = "matplotlib" },
+    { name = "polars" },
+    { name = "pypdf" },
+    { name = "vivarium-workbench", extra = ["chat"] },
+]
 dev = [
+    { name = "bigraph-viz" },
+    { name = "jinja2" },
+    { name = "jsonschema", extra = ["format-nongpl"] },
+    { name = "matplotlib" },
+    { name = "polars" },
+    { name = "pypdf" },
     { name = "pytest" },
+    { name = "vivarium-workbench", extra = ["chat"] },
 ]
 pysces = [
     { name = "viva-pysces" },
@@ -4447,22 +4456,27 @@ scale = [
     { name = "ray" },
 ]
 
+[package.dev-dependencies]
+workbench = [
+    { name = "viva-biomodels", extra = ["dashboard"] },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "bigraph-schema" },
-    { name = "bigraph-viz", specifier = ">=2.0.3" },
+    { name = "bigraph-viz", marker = "extra == 'dashboard'", specifier = ">=2.0.3" },
     { name = "biomodels" },
     { name = "engine-core", git = "https://github.com/vivarium-collective/engine-core.git?branch=main" },
     { name = "h5py" },
-    { name = "jinja2", specifier = ">=3.1" },
-    { name = "jsonschema", extras = ["format-nongpl"], specifier = ">=4.21" },
-    { name = "matplotlib" },
+    { name = "jinja2", marker = "extra == 'dashboard'", specifier = ">=3.1" },
+    { name = "jsonschema", extras = ["format-nongpl"], marker = "extra == 'dashboard'", specifier = ">=4.21" },
+    { name = "matplotlib", marker = "extra == 'dashboard'" },
     { name = "plotly" },
-    { name = "polars" },
+    { name = "polars", marker = "extra == 'dashboard'" },
     { name = "process-bigraph", specifier = ">=1.7.0" },
     { name = "pyarrow" },
     { name = "pyarrow", marker = "extra == 'scale'" },
-    { name = "pypdf", specifier = ">=4.0" },
+    { name = "pypdf", marker = "extra == 'dashboard'", specifier = ">=4.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7.4" },
     { name = "python-libsbml" },
     { name = "python-libsedml" },
@@ -4470,14 +4484,18 @@ requires-dist = [
     { name = "ray", marker = "extra == 'scale'" },
     { name = "rest-process" },
     { name = "viva-amici", marker = "extra == 'amici'", git = "https://github.com/vivarium-collective/viva-amici.git?branch=main" },
+    { name = "viva-biomodels", extras = ["dashboard"], marker = "extra == 'dev'" },
     { name = "viva-copasi", git = "https://github.com/vivarium-collective/viva-copasi.git?branch=main" },
     { name = "viva-emitters", extras = ["parquet-lite"], git = "https://github.com/vivarium-collective/viva-emitters.git?branch=main" },
     { name = "viva-pysces", marker = "extra == 'pysces'", git = "https://github.com/vivarium-collective/viva-pysces.git?branch=main" },
     { name = "viva-simbio", git = "https://github.com/vivarium-collective/viva-simbio.git?branch=main" },
     { name = "viva-tellurium", git = "https://github.com/vivarium-collective/viva-tellurium.git?branch=main" },
-    { name = "vivarium-workbench", extras = ["chat"], git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main" },
+    { name = "vivarium-workbench", extras = ["chat"], marker = "extra == 'dashboard'", git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main" },
 ]
-provides-extras = ["dev", "amici", "pysces", "scale"]
+provides-extras = ["dashboard", "dev", "amici", "pysces", "scale"]
+
+[package.metadata.requires-dev]
+workbench = [{ name = "viva-biomodels", extras = ["dashboard"] }]
 
 [[package]]
 name = "viva-catalog"

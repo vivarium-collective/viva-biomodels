@@ -85,6 +85,36 @@ the tracker — clicking a pill scrolls to it. Action buttons:
 If you're using Claude Code, `/pbg-phase <n>` walks the phase iteratively:
 opens the phase panel, drives the implementation, runs the gate.
 
+### Running on compose-api (`compose-image.yml`)
+
+`.github/workflows/compose-image.yml` builds `docker/compose.Dockerfile`: `viva_biomodels` and the runtime
+dependencies in `pyproject.toml`, with compose-api's runner (`docker/runner.py`) as the entrypoint and no dashboard.
+It runs only when dispatched (vivarium-workbench's **Commit and build**, proposed and not released yet, dispatches it on
+the branch you are on; **Run workflow** on the workflow's Actions page does the same) or when a pull request changes
+`docker/`. A dispatched run checks the image the way compose-api uses it
+(`docker/check-compose-image.sh`), pushes `ghcr.io/<owner>/<repo>-compose:sha-<commit>`, and attests its build
+provenance. Once compose-api has user versions (proposed, not in a release yet) and its environment for this
+workspace declares this repository's user builds, that attestation is what lets compose-api accept the image as a
+version that only you run, without waiting for an administrator.
+
+- **The package must be public.** compose-api pulls images without signing in; a dispatched run fails its last step
+  while the package is private. Make it public once, on the package's page (Package settings, Change visibility).
+- **Every import a process module makes must be in `dependencies`.** The image installs only those (not the `dev`,
+  `dashboard` or `cli` extras); `check-compose-image.sh` warns about a module the image cannot import.
+- **The image installs exactly `uv.lock`.** After a change to `pyproject.toml` (installing a module from the Catalog is
+  one), run `uv lock` and commit `uv.lock`; until then the build stops at its `uv sync`, as this workspace's CI does.
+- **`vivarium-workbench` stays out of `dependencies`.** The image holds the package, not the dashboard (the
+  `dashboard` extra has it); `check-compose-image.sh` stops a build whose image has it.
+- **compose-api builds its core without `build_core()`.** Its runner uses process-bigraph's discovery of the installed
+  packages (`allocate_core()`). A type a Catalog module registers only in its own `build_core`, which this workspace's
+  `build_core()` chains, is missing there, and a composite that uses it fails on compose-api. The same goes for a
+  Catalog module's processes when its distribution does not depend on `bigraph-schema`. `check-compose-image.sh`
+  warns about each one; the fix is in that module.
+- **Give processes their own names.** A class named like one of process-bigraph's (for example `Grow`) is replaced by
+  process-bigraph's in `build_core()`, and a run would use that one.
+- **Updating compose-api's runner:** copy `compose_api/environments/runner.py` at a newer compose-api release tag into
+  `docker/runner.py` and update the tag and sha256 in `docker/runner.source`; the workflow checks the two agree.
+
 ## Two paths to the same workspace
 
 - **Browser dashboard** is the primary UI. Pure-CLI workflows are supported
