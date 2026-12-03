@@ -7,22 +7,19 @@ name = "viva-biomodels"
 version = "0.0.0"
 description = "Process-bigraph research workspace"
 requires-python = ">=3.12"
+# Runtime dependencies are what viva_biomodels imports to run its processes, so an
+# environment that installs the package to run it (compose-api's image,
+# docker/compose.Dockerfile) gets no dashboard stack. The dashboard is the
+# `dashboard` extra below; `uv sync` installs it through the default `workbench`
+# group, and `.[dev]` installs it too.
 dependencies = [
     # >=1.7.0 to match vivarium-workbench@main (which requires process-bigraph>=1.7.0);
     # an exact ==1.5.0 pin made the graph unsatisfiable once workbench moved to 1.7.
     # 1.7+ still provides `process_bigraph.composite_spec` (used by viva-superpowers).
     "process-bigraph>=1.7.0",
     "bigraph-schema",
-    # Required by viva-superpowers' readout_resolver / readout_validation /
-    # study_evaluator subpackages (undeclared optional import upstream); without
-    # it those generators are silently skipped during dashboard runs.
-    "polars",
-    "bigraph-viz>=2.0.3",
     "pyyaml>=6.0",
-    "jsonschema[format-nongpl]>=4.21",
-    "jinja2>=3.1",
-    "pypdf>=4.0",
-    "matplotlib",
+    # viva_biomodels.analysis (ResultsAnalysisStep) imports it.
     "plotly",
     # Reads BioSimulators SED-ML reference results (reports.h5) for the
     # batch-compare composite's optional `reference_results_dir` input.
@@ -30,13 +27,6 @@ dependencies = [
     # Reads/writes the committed corpus_comparison parquet dataset via the
     # pbg_biomodels.corpus_results reader (pandas needs a parquet engine).
     "pyarrow",
-    # Web-based workspace dashboard (server + templates + assets + lib helpers).
-    # Extracted from pbg-template as of v0.5.0; provides the `vivarium-workbench
-    # serve` CLI invoked by scripts/serve.sh (import package: vivarium_workbench).
-    # The [chat] extra adds the built-in VivaChat assistant (local Ollama or a cloud
-    # provider). To drop it, make this a bare "vivarium-workbench" and run `uv lock`
-    # (or revert the commit that added it: it changes only this line and uv.lock).
-    "vivarium-workbench[chat]",
     # Shared uniform-time-course / steady-state Step contract the simulator
     # adapters conform to (the canonical shape the comparison math consumes).
     "engine-core",
@@ -55,7 +45,28 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.4"]
+# The dashboard, its reports and visualizations: nothing a process imports.
+dashboard = [
+    # Required by viva-superpowers' readout_resolver / readout_validation /
+    # study_evaluator subpackages (undeclared optional import upstream); without
+    # it those generators are silently skipped during dashboard runs.
+    "polars",
+    "bigraph-viz>=2.0.3",
+    "jsonschema[format-nongpl]>=4.21",
+    "jinja2>=3.1",
+    "pypdf>=4.0",
+    "matplotlib",
+    # Web-based workspace dashboard (server + templates + assets + lib helpers).
+    # Extracted from pbg-template as of v0.5.0; provides the `vivarium-workbench
+    # serve` CLI invoked by scripts/serve.sh (import package: vivarium_workbench).
+    # The [chat] extra adds the built-in VivaChat assistant (local Ollama or a cloud
+    # provider). To drop it, make this a bare "vivarium-workbench" and run `uv lock`
+    # (or revert the commit that added it: it changes only this line and uv.lock).
+    "vivarium-workbench[chat]",
+]
+# Workspace CI (`uv pip install -e ".[dev]"`) runs the lint, the tests and the
+# publish render check, so it needs the dashboard too.
+dev = ["pytest>=7.4", "viva-biomodels[dashboard]"]
 # AMICI as a 4th comparison engine. Optional because amici has no binary wheel
 # (it builds from source + compiles a C++ extension per model), so it must not
 # burden the base install / CI. Install with `pip install -e ".[amici]"` to
@@ -74,6 +85,18 @@ scale = ["ray", "pyarrow"]
 [project.scripts]
 viva-biomodels = "viva_biomodels.cli:main"
 pbg-biomodels = "viva_biomodels.cli:main"   # back-compat alias (deprecated)
+
+# `uv sync` installs no extras but does install uv's default dependency groups;
+# this group carries the dashboard extra into every `uv sync`, so
+# `vivarium-workbench serve` (with its chat) is always there. The compose image
+# syncs with --no-default-groups. Groups are not package metadata: a pip or
+# git install of viva-biomodels gets the runtime dependencies, and
+# `viva-biomodels[dashboard]` adds the dashboard.
+[dependency-groups]
+workbench = ["viva-biomodels[dashboard]"]
+
+[tool.uv]
+default-groups = ["workbench"]
 
 [tool.uv.sources]
 # Canonical git source for viva-basic-processes (not on PyPI). viva-superpowers and
