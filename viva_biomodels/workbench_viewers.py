@@ -66,6 +66,7 @@ def get_viewers(ws_root) -> list:
     return [
         {
             "id": "corpus-explorer",
+            "icon": "library",
             "title": "BioModels corpus explorer",
             "description": (
                 "Browse the full multi-simulator BioModels reproduction "
