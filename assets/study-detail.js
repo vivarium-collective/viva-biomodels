@@ -147,12 +147,18 @@
     // panel's auto-grow boxes so they show all content without a scrollbar.
     if (window._autoGrowTextareas) window._autoGrowTextareas();
     // Tell the parent workspace which tab is open, so stepping to the prev/next
-    // study (rail arrows / graph nav) can re-open it on the SAME tab.
+    // study (rail arrows / graph nav) can re-open it on the SAME tab. Use '*' as
+    // the targetOrigin (not window.location.origin): on the vivaworkbench.org
+    // shared shell this study page is served from a DIFFERENT origin than its
+    // parent (e.g. iframe on vivarium-collective.github.io, parent on
+    // vivaworkbench.org), so a same-origin targetOrigin would silently drop the
+    // message and tab preservation would break cross-origin. The payload is only
+    // a tab name, so broadcasting it is harmless.
     try {
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ _vwStudyTab: kind }, window.location.origin);
+        window.parent.postMessage({ _vwStudyTab: kind }, '*');
       }
-    } catch (e) { /* cross-origin / no parent — ignore */ }
+    } catch (e) { /* no parent — ignore */ }
   }
   window._setStudyTab = _setStudyTab;
 
@@ -6110,6 +6116,19 @@
       var _ev = new URLSearchParams(window.location.search).get('ev');
       if (_ev) _gotoEvidence(_ev);
     } catch (_e2) { /* ignore */ }
+    // Embedded in the Study tab? Reveal the inline "← Back" in the header and
+    // wire it to the parent panel's studies list (same-origin iframe, so
+    // window.parent.StudyPanel is reachable). Hidden on a standalone page.
+    try {
+      var _bk = document.getElementById('study-back-embed');
+      if (_bk && window.parent && window.parent !== window &&
+          window.parent.StudyPanel && typeof window.parent.StudyPanel.backToList === 'function') {
+        _bk.style.display = 'inline-flex';
+        _bk.addEventListener('click', function () {
+          try { window.parent.StudyPanel.backToList(); } catch (e) { /* ignore */ }
+        });
+      }
+    } catch (_e3) { /* cross-origin / no parent — leave Back hidden */ }
   }
 
   // ── item 69 — baseline composite select: populate from the live registry,
