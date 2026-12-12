@@ -1,19 +1,19 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and platform_machine == 'aarch64' and sys_platform == 'linux'",
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "(python_full_version >= '3.14' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version >= '3.14' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
     "python_full_version == '3.13.*' and platform_machine == 'aarch64' and sys_platform == 'linux'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "(python_full_version == '3.13.*' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version == '3.13.*' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
     "python_full_version < '3.13' and platform_machine == 'aarch64' and sys_platform == 'linux'",
     "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version < '3.13' and sys_platform == 'emscripten'",
-    "(python_full_version < '3.13' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version < '3.13' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
 ]
 
 [[package]]
@@ -91,13 +91,13 @@ source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "(python_full_version >= '3.14' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version >= '3.14' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "(python_full_version == '3.13.*' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version == '3.13.*' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
     "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version < '3.13' and sys_platform == 'emscripten'",
-    "(python_full_version < '3.13' and platform_machine != 'aarch64' and sys_platform == 'linux') or (python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32')",
+    "python_full_version < '3.13' and ((platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'emscripten' and sys_platform != 'linux' and sys_platform != 'win32'))",
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/90/68/0866a28bca6b6a86662eca5d8c273b365890cb9e37f77e84ba9161d1b22c/antimony-3.2.0-py3-none-macosx_14_0_arm64.whl", hash = "sha256:5b8cce9b7140ec210cf5380f14095b1ce639d0ec591ac676a185006e8002f93e", size = 3575691, upload-time = "2026-09-08T10:55:09.119Z" },
@@ -869,7 +869,7 @@ wheels = [
 [[package]]
 name = "engine-core"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/engine-core.git?branch=main#161b42a3add84468a673dd620972bb1e610f1978" }
+source = { git = "https://github.com/vivarium-collective/engine-core.git?rev=main#161b42a3add84468a673dd620972bb1e610f1978" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "process-bigraph" },
@@ -1300,8 +1300,8 @@ name = "httpcore2"
 version = "2.13.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "sys_platform != 'emscripten'" },
-    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+    { name = "h11" },
+    { name = "truststore" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/cb/f3/1db7aa2bc2524062192bb0e0323969492d1883152a232fe36eea65f4e35c/httpcore2-2.13.1.tar.gz", hash = "sha256:e0aa977abe17e69a3b820a24542a6fa88702676d83880b8d194dcd18408e5103", size = 68071, upload-time = "2026-09-23T07:47:22.372Z" }
 wheels = [
@@ -2592,7 +2592,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -3875,8 +3875,8 @@ name = "rrplugins"
 version = "2.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "matplotlib", marker = "sys_platform == 'win32'" },
-    { name = "numpy", marker = "sys_platform == 'win32'" },
+    { name = "matplotlib" },
+    { name = "numpy" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/aa/04/36319798cabfd0892da6cb96571c104c5f6d8088739e9fa84345c05ad1ec/rrplugins-2.10.0-cp312-cp312-win_amd64.whl", hash = "sha256:76bd30851af400bbc2f607a60a18d2b608eb4322c854e41392925172da397f76", size = 15215941, upload-time = "2026-08-05T06:05:18.828Z" },
@@ -4006,8 +4006,8 @@ name = "secretstorage"
 version = "3.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cryptography", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
-    { name = "jeepney", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "cryptography" },
+    { name = "jeepney" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz", hash = "sha256:f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be", size = 19884, upload-time = "2025-11-23T19:02:53.191Z" }
 wheels = [
@@ -4497,29 +4497,22 @@ wheels = [
 [[package]]
 name = "viva-amici"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-amici.git?branch=main#bd339a5ef0fd0afe1e62b3f865a0dcc9cd15756a" }
+source = { git = "https://github.com/vivarium-collective/viva-amici.git?branch=main#4985a3cff6d466786307dbc250f9975966c18ac2" }
 dependencies = [
     { name = "amici" },
     { name = "antimony", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
     { name = "antimony", version = "3.2.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
     { name = "bigraph-schema" },
-    { name = "bigraph-viz" },
-    { name = "jinja2" },
-    { name = "jsonschema", extra = ["format-nongpl"] },
-    { name = "matplotlib" },
+    { name = "engine-core" },
     { name = "ninja" },
     { name = "numpy" },
-    { name = "plotly" },
     { name = "process-bigraph" },
-    { name = "pypdf" },
-    { name = "pyyaml" },
-    { name = "vivarium-workbench" },
 ]
 
 [[package]]
 name = "viva-basic-processes"
-version = "0.2.0"
-source = { git = "https://github.com/vivarium-collective/viva-basic-processes.git?branch=main#3f7d64ee06337c8887d8db6d47b0bdfc6dea0093" }
+version = "0.4.1"
+source = { git = "https://github.com/vivarium-collective/viva-basic-processes.git?branch=main#6df549394fbbc1a513acf0b2fbcde731ec6024d2" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "numpy" },
@@ -4531,6 +4524,7 @@ dependencies = [
 name = "viva-biomodels"
 version = "0.0.0"
 source = { editable = "." }
+default-groups = ["workbench"]
 dependencies = [
     { name = "bigraph-schema" },
     { name = "biomodels" },
@@ -4628,15 +4622,17 @@ source = { git = "https://github.com/vivarium-collective/viva-marketplace.git?re
 
 [[package]]
 name = "viva-copasi"
-version = "0.1.2"
-source = { git = "https://github.com/vivarium-collective/viva-copasi.git?branch=main#da5384f84e0176a1bb363f689ac015ead5d0fdb5" }
+version = "0.2.2"
+source = { git = "https://github.com/vivarium-collective/viva-copasi.git?branch=main#2eb145481c307a0b8efb697ff0aa74d38e83de63" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "copasi-basico" },
+    { name = "engine-core" },
+    { name = "numpy" },
+    { name = "pandas" },
     { name = "process-bigraph" },
     { name = "python-copasi" },
     { name = "pyyaml" },
-    { name = "viva-superpowers" },
 ]
 
 [[package]]
@@ -4699,8 +4695,9 @@ xarray = [
 [[package]]
 name = "viva-pysces"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-pysces.git?branch=main#041d4064822d44a0692592fc4fc8fd567b33191f" }
+source = { git = "https://github.com/vivarium-collective/viva-pysces.git?branch=main#1080301577da58b859d738cff088f02248e37e67" }
 dependencies = [
+    { name = "engine-core" },
     { name = "process-bigraph" },
     { name = "pysces" },
     { name = "python-libsbml" },
@@ -4709,7 +4706,7 @@ dependencies = [
 [[package]]
 name = "viva-simbio"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-simbio.git?branch=main#ebecf1fb352e81d56f1446df689c0c1cca076d81" }
+source = { git = "https://github.com/vivarium-collective/viva-simbio.git?branch=main#992ea7ff681a66c79ba0d9da32aa12c0e644cece" }
 dependencies = [
     { name = "antimony", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
     { name = "antimony", version = "3.2.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
@@ -4723,8 +4720,8 @@ dependencies = [
 
 [[package]]
 name = "viva-superpowers"
-version = "0.33.1"
-source = { git = "https://github.com/vivarium-collective/viva-superpowers.git?branch=main#c534a53189bb924bd32edcd3ba3f7c108472da1c" }
+version = "0.34.0"
+source = { git = "https://github.com/vivarium-collective/viva-superpowers.git?branch=main#d1fd580dc7b73030fca63c9f70cf9956fcb015a0" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "click" },
@@ -4748,30 +4745,34 @@ evaluator = [
 
 [[package]]
 name = "viva-tellurium"
-version = "0.1.2"
-source = { git = "https://github.com/vivarium-collective/viva-tellurium.git?branch=main#ea53e8ce20d3278cef60662ac52e1572d9b205ec" }
+version = "0.2.4"
+source = { git = "https://github.com/vivarium-collective/viva-tellurium.git?branch=main#7490aa2d6973f130553882bc06c338264a4c89bd" }
 dependencies = [
     { name = "bigraph-schema" },
+    { name = "engine-core" },
     { name = "libroadrunner" },
     { name = "numpy" },
     { name = "process-bigraph" },
     { name = "pyyaml" },
+    { name = "rich" },
+    { name = "six" },
     { name = "tellurium" },
-    { name = "viva-superpowers" },
+    { name = "typer" },
 ]
 
 [[package]]
 name = "viva-workspace"
-version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-workspace.git?branch=main#248eb235dff283a40dec18cbe4957b8cbb717fe1" }
+version = "0.2.0"
+source = { git = "https://github.com/vivarium-collective/viva-workspace.git?branch=main#4331ef7cb9078eb675a05621abb815e01262cba9" }
 dependencies = [
+    { name = "jsonschema" },
     { name = "pyyaml" },
 ]
 
 [[package]]
 name = "vivarium-workbench"
-version = "0.6.19"
-source = { git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main#62693fa2ebaee9929368132544bf6c733955a462" }
+version = "0.6.21"
+source = { git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main#8f2742aff2dad87e9de30f8caaab1d292702de93" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "compose-api-client" },
