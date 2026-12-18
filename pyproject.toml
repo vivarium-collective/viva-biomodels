@@ -1,8 +1,7 @@
 [project]
-# NOTE: workspace dist-name is `pbg-biomodels` (not just `biomodels`) to
-# avoid shadowing the PyPI `biomodels` package — the BioModels REST API
-# client that pbg-biomodels-bundle depends on. The workspace's display
-# name in workspace.yaml stays "biomodels".
+# NOTE: the dist name is `viva-biomodels` (not bare `biomodels`) to avoid
+# shadowing the PyPI `biomodels` package — the BioModels REST API client. The
+# workspace's display name in workspace.yaml stays "biomodels".
 name = "viva-biomodels"
 version = "0.0.0"
 description = "Process-bigraph research workspace"
@@ -25,7 +24,7 @@ dependencies = [
     # batch-compare composite's optional `reference_results_dir` input.
     "h5py",
     # Reads/writes the committed corpus_comparison parquet dataset via the
-    # pbg_biomodels.corpus_results reader (pandas needs a parquet engine).
+    # viva_biomodels.corpus_results reader (pandas needs a parquet engine).
     "pyarrow",
     # Shared uniform-time-course / steady-state Step contract the simulator
     # adapters conform to (the canonical shape the comparison math consumes).
@@ -84,7 +83,6 @@ scale = ["ray", "pyarrow"]
 
 [project.scripts]
 viva-biomodels = "viva_biomodels.cli:main"
-pbg-biomodels = "viva_biomodels.cli:main"   # back-compat alias (deprecated)
 
 # `uv sync` installs no extras but does install uv's default dependency groups;
 # this group carries the dashboard extra into every `uv sync`, so

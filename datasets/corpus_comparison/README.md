@@ -65,11 +65,11 @@ automatically retries at 60 points/series and prints a note.
 
 ## Reading it
 
-Use the `pbg_biomodels.corpus_results` reader module (works from this repo
+Use the `viva_biomodels.corpus_results` reader module (works from this repo
 or as a vendored/installed dependency in another repo):
 
 ```python
-from pbg_biomodels.corpus_results import (
+from viva_biomodels.corpus_results import (
     load_corpus_timecourse,
     model_timecourse,
     load_corpus_metrics,
