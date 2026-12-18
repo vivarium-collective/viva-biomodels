@@ -1,1 +1,1 @@
-{"repo": "https://github.com/vivarium-collective/viva-biomodels", "commit": "16280f78eb16d0508ab6c6343cf43bfae6a3f12a", "branch": "main", "workspace": "biomodels", "lockfile": "uv.lock@95efc2bbe806", "results": {"runs": []}, "simulator_id": null}
+{"repo": "https://github.com/vivarium-collective/viva-biomodels", "commit": "c3c805cd52d3d7821fb01422cf42704e077796bd", "branch": "main", "workspace": "biomodels", "lockfile": "uv.lock@95efc2bbe806", "results": {"runs": []}, "simulator_id": null}
