@@ -28,7 +28,8 @@ dependencies = [
     "pyarrow",
     # Shared uniform-time-course / steady-state Step contract the simulator
     # adapters conform to (the canonical shape the comparison math consumes).
-    "engine-core",
+    # On PyPI as viva-engine-core (imports as engine_core).
+    "viva-engine-core>=0.2.0",
     # Simulator wrappers (absorbed from pbg-biomodels-bundle).
     "viva-tellurium",
     "viva-copasi",
@@ -126,7 +127,6 @@ viva-copasi = { git = "https://github.com/vivarium-collective/viva-copasi.git", 
 viva-simbio = { git = "https://github.com/vivarium-collective/viva-simbio.git", branch = "main" }
 viva-amici = { git = "https://github.com/vivarium-collective/viva-amici.git", branch = "main" }
 viva-pysces = { git = "https://github.com/vivarium-collective/viva-pysces.git", branch = "main" }
-engine-core = { git = "https://github.com/vivarium-collective/engine-core.git", branch = "main" }
 viva-emitters = { git = "https://github.com/vivarium-collective/viva-emitters.git", branch = "main" }
 
 [build-system]
