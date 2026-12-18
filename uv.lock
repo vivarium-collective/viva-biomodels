@@ -867,15 +867,6 @@ wheels = [
 ]
 
 [[package]]
-name = "engine-core"
-version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/engine-core.git?rev=main#161b42a3add84468a673dd620972bb1e610f1978" }
-dependencies = [
-    { name = "bigraph-schema" },
-    { name = "process-bigraph" },
-]
-
-[[package]]
 name = "executing"
 version = "2.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -4497,16 +4488,16 @@ wheels = [
 [[package]]
 name = "viva-amici"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-amici.git?branch=main#4985a3cff6d466786307dbc250f9975966c18ac2" }
+source = { git = "https://github.com/vivarium-collective/viva-amici.git?branch=main#5a3183d47b72b36ed8f6e397650916c35a021369" }
 dependencies = [
     { name = "amici" },
     { name = "antimony", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
     { name = "antimony", version = "3.2.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
     { name = "bigraph-schema" },
-    { name = "engine-core" },
     { name = "ninja" },
     { name = "numpy" },
     { name = "process-bigraph" },
+    { name = "viva-engine-core" },
 ]
 
 [[package]]
@@ -4528,7 +4519,6 @@ default-groups = ["workbench"]
 dependencies = [
     { name = "bigraph-schema" },
     { name = "biomodels" },
-    { name = "engine-core" },
     { name = "h5py" },
     { name = "plotly" },
     { name = "process-bigraph" },
@@ -4539,6 +4529,7 @@ dependencies = [
     { name = "rest-process" },
     { name = "viva-copasi" },
     { name = "viva-emitters", extra = ["parquet-lite"] },
+    { name = "viva-engine-core" },
     { name = "viva-simbio" },
     { name = "viva-tellurium" },
 ]
@@ -4584,7 +4575,6 @@ requires-dist = [
     { name = "bigraph-schema" },
     { name = "bigraph-viz", marker = "extra == 'dashboard'", specifier = ">=2.0.3" },
     { name = "biomodels" },
-    { name = "engine-core", git = "https://github.com/vivarium-collective/engine-core.git?branch=main" },
     { name = "h5py" },
     { name = "jinja2", marker = "extra == 'dashboard'", specifier = ">=3.1" },
     { name = "jsonschema", extras = ["format-nongpl"], marker = "extra == 'dashboard'", specifier = ">=4.21" },
@@ -4605,6 +4595,7 @@ requires-dist = [
     { name = "viva-biomodels", extras = ["dashboard"], marker = "extra == 'dev'" },
     { name = "viva-copasi", git = "https://github.com/vivarium-collective/viva-copasi.git?branch=main" },
     { name = "viva-emitters", extras = ["parquet-lite"], git = "https://github.com/vivarium-collective/viva-emitters.git?branch=main" },
+    { name = "viva-engine-core", specifier = ">=0.2.0" },
     { name = "viva-pysces", marker = "extra == 'pysces'", git = "https://github.com/vivarium-collective/viva-pysces.git?branch=main" },
     { name = "viva-simbio", git = "https://github.com/vivarium-collective/viva-simbio.git?branch=main" },
     { name = "viva-tellurium", git = "https://github.com/vivarium-collective/viva-tellurium.git?branch=main" },
@@ -4622,17 +4613,17 @@ source = { git = "https://github.com/vivarium-collective/viva-marketplace.git?re
 
 [[package]]
 name = "viva-copasi"
-version = "0.2.2"
-source = { git = "https://github.com/vivarium-collective/viva-copasi.git?branch=main#2eb145481c307a0b8efb697ff0aa74d38e83de63" }
+version = "0.3.0"
+source = { git = "https://github.com/vivarium-collective/viva-copasi.git?branch=main#dae322dd66b846c757a6324160abbe6d51cd4d83" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "copasi-basico" },
-    { name = "engine-core" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "process-bigraph" },
     { name = "python-copasi" },
     { name = "pyyaml" },
+    { name = "viva-engine-core" },
 ]
 
 [[package]]
@@ -4693,14 +4684,27 @@ xarray = [
 ]
 
 [[package]]
+name = "viva-engine-core"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "bigraph-schema" },
+    { name = "process-bigraph" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e3/98/a5377641954e5c3e2cbb31f8ce35177476426f5bcaf45f9466a47b4578c9/viva_engine_core-0.2.0.tar.gz", hash = "sha256:1488afe94ed1d9645c21fcfd92254b8b7dc3a2adfb25654b3a7ff00f1f044d1b", size = 11464, upload-time = "2026-12-18T13:22:41.097Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/a3/87ac8695466afe45b5977dfb64633f984fe65c0fdab3b1b0c99c753d63a8/viva_engine_core-0.2.0-py3-none-any.whl", hash = "sha256:7547dd896c9f2c62941d33e727a15fb4275b1a730013f20afefdd13ad721534f", size = 10392, upload-time = "2026-12-18T13:22:40.202Z" },
+]
+
+[[package]]
 name = "viva-pysces"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-pysces.git?branch=main#1080301577da58b859d738cff088f02248e37e67" }
+source = { git = "https://github.com/vivarium-collective/viva-pysces.git?branch=main#fb0461918d5d8734e73dd10830dbe705eb54c3a4" }
 dependencies = [
-    { name = "engine-core" },
     { name = "process-bigraph" },
     { name = "pysces" },
     { name = "python-libsbml" },
+    { name = "viva-engine-core" },
 ]
 
 [[package]]
@@ -4746,10 +4750,9 @@ evaluator = [
 [[package]]
 name = "viva-tellurium"
 version = "0.2.4"
-source = { git = "https://github.com/vivarium-collective/viva-tellurium.git?branch=main#7490aa2d6973f130553882bc06c338264a4c89bd" }
+source = { git = "https://github.com/vivarium-collective/viva-tellurium.git?branch=main#453d78fdd5550deccbf167688274f7f48c856ddf" }
 dependencies = [
     { name = "bigraph-schema" },
-    { name = "engine-core" },
     { name = "libroadrunner" },
     { name = "numpy" },
     { name = "process-bigraph" },
@@ -4758,6 +4761,7 @@ dependencies = [
     { name = "six" },
     { name = "tellurium" },
     { name = "typer" },
+    { name = "viva-engine-core" },
 ]
 
 [[package]]
