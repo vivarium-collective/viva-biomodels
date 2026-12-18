@@ -104,7 +104,7 @@ pbg-biomodels process BIOMD0000000001 --simulator tellurium --run 20 --interval 
 
 ## Adding a simulator backend
 
-One entry in `pbg_biomodels/simulators.py` (the UTC-step adapter address, the
+One entry in `viva_biomodels/simulators.py` (the UTC-step adapter address, the
 canonical `<Sim>UTCProcess` address, its config builder, and its species output
 port) wires a new backend into both the comparison and the pluggable-process
 flows.
