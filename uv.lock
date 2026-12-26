@@ -179,7 +179,7 @@ wheels = [
 
 [[package]]
 name = "bigraph-schema"
-version = "1.8.2"
+version = "1.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -188,9 +188,9 @@ dependencies = [
     { name = "pint" },
     { name = "plum-dispatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a4/81/00e7e9b11f2486c39e3761fac70dc84401f3c555016d0969237729d50b16/bigraph_schema-1.8.2.tar.gz", hash = "sha256:561cedd73b03924a8272ee493afa6bcafddca2b3b4bfa237dd485e9c98702f9d", size = 186958, upload-time = "2026-10-22T01:19:14.282Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ec/e7/1ef2798008f332fe6c7ed13662fa5ecbaeedbbe4e41198466810f38d6079/bigraph_schema-1.12.0.tar.gz", hash = "sha256:914a28062f6fbb16145c67e1b618b6e1c22abdb503474241af1f299e0cd445bb", size = 228112, upload-time = "2026-12-25T20:31:05.732Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7e/97/7cdd305196af6e14dcb692de687a098272b45d4de82db58dc89caf89bea9/bigraph_schema-1.8.2-py3-none-any.whl", hash = "sha256:128a667e1c13a598a8768858eb033f859f53314da8eeb0f2d5d01480d9f2b3be", size = 185861, upload-time = "2026-10-22T01:19:12.921Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/1f/208a594e52e6b39cfacf8344cf03ec2b538a5ca0ee25e671fdf38263d031/bigraph_schema-1.12.0-py3-none-any.whl", hash = "sha256:4e61b2f3e6476b689c30a721058eb7c890b627d642074b3ba5db59fb7bf4efae", size = 211814, upload-time = "2026-12-25T20:31:04.267Z" },
 ]
 
 [[package]]
@@ -591,16 +591,16 @@ wheels = [
 
 [[package]]
 name = "compose-api-client"
-version = "0.7.126"
+version = "0.7.143"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "httpx" },
     { name = "python-dateutil" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/59/4b/517db95f59084a683d8b6bb02050eeb40b02225db628ea0c5da55e190aa2/compose_api_client-0.7.126.tar.gz", hash = "sha256:484596d52f7b1f8e9f7698b54e8f36282388e66fc1e336c9ba78293720b7ad22", size = 196232, upload-time = "2026-12-07T16:11:42.781Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e3/db/1ef23581fa48f29df66c4d8b19110e3ebfd040e99a752c43d062840cbc1b/compose_api_client-0.7.143.tar.gz", hash = "sha256:86bbea1146e8bb300285235cf3fb593a8ea5b03a22e1a6b00a6e4de62a157987", size = 206894, upload-time = "2026-12-24T17:45:51.121Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/26/7e44752f7aba66dc94c93ae40bde494d58738d9b93dbea366c3c2b98ac03/compose_api_client-0.7.126-py3-none-any.whl", hash = "sha256:1c992a0ce7456ebfb19d74ec58e3db4a20dcef21dad7aa4312af43505a9c0030", size = 389185, upload-time = "2026-12-07T16:11:41.477Z" },
+    { url = "https://files.pythonhosted.org/packages/94/0e/16eef442882b5be4047ca2d8964011742f5fa742ae9433528542b03fc735/compose_api_client-0.7.143-py3-none-any.whl", hash = "sha256:ccaa1654b1d55b994a3d77c92a24dc20b9c871e97456ed7bbb37b9aa6b26be6a", size = 406561, upload-time = "2026-12-24T17:45:49.345Z" },
 ]
 
 [[package]]
@@ -4488,7 +4488,7 @@ wheels = [
 [[package]]
 name = "viva-amici"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-amici.git?branch=main#5a3183d47b72b36ed8f6e397650916c35a021369" }
+source = { git = "https://github.com/vivarium-collective/viva-amici.git?branch=main#8ab0572266d84a7c277dac21f0d0467254982834" }
 dependencies = [
     { name = "amici" },
     { name = "antimony", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
@@ -4502,8 +4502,8 @@ dependencies = [
 
 [[package]]
 name = "viva-basic-processes"
-version = "0.4.1"
-source = { git = "https://github.com/vivarium-collective/viva-basic-processes.git?branch=main#6df549394fbbc1a513acf0b2fbcde731ec6024d2" }
+version = "0.4.2"
+source = { git = "https://github.com/vivarium-collective/viva-basic-processes.git?branch=main#297147520f369f1d4259c55219f129a13ed87b45" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "numpy" },
@@ -4627,8 +4627,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "viva-core"
+version = "0.0.20"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "bigraph-schema" },
+    { name = "process-bigraph" },
+    { name = "pyyaml" },
+    { name = "viva-discovery-engine" },
+    { name = "viva-workspace" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/37/9a/93dfcbcc682d674826887c038a2f1e510f8b6222d29e8145a98035249446/viva_core-0.0.20.tar.gz", hash = "sha256:4c2206837518ace613636a529bbe160f6c2ecc93f67dc8332f6404f04843fe0b", size = 167036, upload-time = "2026-12-25T16:12:01.46Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6d/58/bf18fb6add3f9d2dfa3d7b33ce4ea96776598224cbda5eeed34724b99f04/viva_core-0.0.20-py3-none-any.whl", hash = "sha256:605332adf1f00c59e8b71f47a90ef2c1c40df9674dea7ee6332c4d1ba97fa0b8", size = 185129, upload-time = "2026-12-25T16:12:00.266Z" },
+]
+
+[[package]]
 name = "viva-discovery-engine"
-version = "0.9.8"
+version = "0.9.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bigraph-schema" },
@@ -4648,15 +4664,15 @@ dependencies = [
     { name = "viva-emitters", extra = ["parquet"] },
     { name = "viva-workspace" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/aa/f5/5a9066be8f031a061733d096a5a4727d4a22a24741d3a22bf45e2a77ffcc/viva_discovery_engine-0.9.8.tar.gz", hash = "sha256:921ad8dd9e2187c86f0eef2c1da8f85ff04e49d965c324868450b0349e2fff5f", size = 4830452, upload-time = "2026-12-08T23:05:40.712Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/95/d4d0b0cd89764310a8e73fafc64f340f63b8bacf5504b6e8ce82e9707bcb/viva_discovery_engine-0.9.11.tar.gz", hash = "sha256:5815ab87b7d77ed47672cfa666c4177a3e7ad25ceca1ed1c4c77eb78bc4544d5", size = 5036338, upload-time = "2026-12-25T21:50:37.952Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/57/049515c03feb6b945d5c91f90dd2f6b594d8173f9d51fd300832fe33dc91/viva_discovery_engine-0.9.8-py3-none-any.whl", hash = "sha256:3726435f5e0adbacb736dc3150557934b5772e481f5bb5b48b59a92d830ab0c7", size = 872030, upload-time = "2026-12-08T23:05:39Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/39/79fcbc4d9542319b638e9e825fcb17e55e05121a9b6ee02e834d354ff61f/viva_discovery_engine-0.9.11-py3-none-any.whl", hash = "sha256:f74f08ceadacf0bb35c567969221c0ee5fa2a8009c53bfe21f128eab30d7187b", size = 990141, upload-time = "2026-12-25T21:50:36.63Z" },
 ]
 
 [[package]]
 name = "viva-emitters"
 version = "0.4.8"
-source = { git = "https://github.com/vivarium-collective/viva-emitters.git?branch=main#70d7d48837dc325b0e16b4d5602982f7ac5481ee" }
+source = { git = "https://github.com/vivarium-collective/viva-emitters.git?branch=main#c7db53a9bd3d8d43811b4885ce71fc07bad60410" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "numpy" },
@@ -4710,7 +4726,7 @@ dependencies = [
 [[package]]
 name = "viva-simbio"
 version = "0.1.0"
-source = { git = "https://github.com/vivarium-collective/viva-simbio.git?branch=main#992ea7ff681a66c79ba0d9da32aa12c0e644cece" }
+source = { git = "https://github.com/vivarium-collective/viva-simbio.git?branch=main#f4f81025c2251755853c2be302f506dae295df6a" }
 dependencies = [
     { name = "antimony", version = "2.14.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'aarch64' and sys_platform == 'linux'" },
     { name = "antimony", version = "3.2.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'aarch64' or sys_platform != 'linux'" },
@@ -4724,8 +4740,8 @@ dependencies = [
 
 [[package]]
 name = "viva-superpowers"
-version = "0.34.0"
-source = { git = "https://github.com/vivarium-collective/viva-superpowers.git?branch=main#d1fd580dc7b73030fca63c9f70cf9956fcb015a0" }
+version = "0.38.4"
+source = { git = "https://github.com/vivarium-collective/viva-superpowers.git?branch=main#9ee5f262aa0d7509655334955c1ad806d166852c" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "click" },
@@ -4775,8 +4791,8 @@ dependencies = [
 
 [[package]]
 name = "vivarium-workbench"
-version = "0.6.21"
-source = { git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main#8f2742aff2dad87e9de30f8caaab1d292702de93" }
+version = "0.6.44"
+source = { git = "https://github.com/vivarium-collective/vivarium-workbench.git?branch=main#357fdd4223fd5d71e8ac1878b640bf2772bbcaa7" }
 dependencies = [
     { name = "bigraph-schema" },
     { name = "compose-api-client" },
@@ -4796,6 +4812,7 @@ dependencies = [
     { name = "uvicorn" },
     { name = "viva-basic-processes" },
     { name = "viva-catalog" },
+    { name = "viva-core" },
     { name = "viva-discovery-engine" },
     { name = "viva-emitters", extra = ["parquet", "xarray"] },
     { name = "viva-superpowers", extra = ["evaluator"] },
